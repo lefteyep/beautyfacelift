@@ -22,7 +22,7 @@ function assert(condition, message) {
 const markup = lp.split('<style>')[0];
 const styles = lp.split('<style>')[1] ?? '';
 
-// Offer: CHF 175 statt CHF 250 (agreed with Teresa 2026-10-31), 90 Min., valid until 30 November 2026.
+// Offer: CHF 175 statt CHF 250 (agreed with Teresa 2026-10-31), 90 Min., valid until 24 December 2026 (extended from 30 November by the user on 2026-11-18).
 assert(lp.includes('const PROMO_PRICE = 175;'), 'Carbon LP must define the CHF 175 promo price');
 assert(lp.includes('const REGULAR_PRICE = 250;'), 'Carbon LP must define the CHF 250 regular price (Treatwell)');
 assert(lp.includes('const SAVINGS_PERCENT = Math.round((1 - PROMO_PRICE / REGULAR_PRICE) * 100);'), 'Carbon LP must derive the saving in percent from the two prices');
@@ -68,8 +68,8 @@ assert(/@media \(forced-colors: active\) \{\r?\n\s+\.lp-strike \{\r?\n\s+text-de
 // A "statt" price must be time-limited (Swiss price-indication rules): one ISO date drives the visible
 // end date (FAQ 1, closing band, meta description) and the schema's priceValidUntil. Since round 2 the hero
 // price line shows no date (user, 2026-10-31).
-assert(lp.includes("const OFFER_VALID_UNTIL = '2026-11-30';"), 'Carbon LP offer must end on 30 November 2026');
-assert(lp.includes("new Intl.DateTimeFormat('de-CH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })"), 'Carbon LP must render «30. November 2026» from the ISO date');
+assert(lp.includes("const OFFER_VALID_UNTIL = '2026-12-24';"), 'Carbon LP offer must end on 24 December 2026');
+assert(lp.includes("new Intl.DateTimeFormat('de-CH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })"), 'Carbon LP must render «24. Dezember 2026» from the ISO date');
 assert(lp.includes('Das Angebot gilt bis ${OFFER_VALID_UNTIL_LABEL}.'), 'Carbon LP must state the offer end date in FAQ 1');
 assert(lp.includes('Das Angebot gilt bis {OFFER_VALID_UNTIL_LABEL}.'), 'Carbon LP must state the offer end date in the closing band');
 assert(lp.includes('gültig bis ${OFFER_VALID_UNTIL_LABEL}. Jetzt online auf Treatwell buchen.`'), 'Carbon LP meta description must name the offer end date and the booking action');
@@ -396,4 +396,4 @@ for (const [name, limit] of videoAssets) {
   assert(file.size > 0 && file.size <= limit, `public/assets/lp-carbon/${name} must exist and stay under ${Math.round(limit / 1024)} KB (is ${Math.round(file.size / 1024)} KB)`);
 }
 
-console.log('[ok] Carbon-Peeling + Microneedling LP offer (CHF 175 statt 250, until 30 November 2026), lead form, bridge and tracking are aligned.');
+console.log('[ok] Carbon-Peeling + Microneedling LP offer (CHF 175 statt 250, until 24 December 2026), lead form, bridge and tracking are aligned.');

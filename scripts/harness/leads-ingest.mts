@@ -279,7 +279,7 @@ const aquafacialLpSubmission = {
   check(lead.campaign === 'carbon_microneedling' && lead.offer === 'carbon-microneedling-aktion' && lead.treatment === 'Carbon Microneedling',
     '2c carbon LP: campaign, offer, treatment stored', lead);
   const offer = CAMPAIGN_OFFERS[lead.campaign as keyof typeof CAMPAIGN_OFFERS];
-  check(offer?.label === 'Carbon-Peeling + Microneedling Aktion' && offer.validUntil === '2026-11-30' && offer.bookingService === 'Carbon Microneedling',
+  check(offer?.label === 'Carbon-Peeling + Microneedling Aktion' && offer.validUntil === '2026-12-24' && offer.bookingService === 'Carbon Microneedling',
     '2c carbon LP: the stored campaign resolves to its campaign offer (label, end date, booking service)', offer);
   check(lead.landing_page === '/lp/carbon-microneedling/' && lead.utm_source === 'facebook' && lead.utm_content === 'carbon-a', '2c carbon LP: attribution stored');
   const mail = JSON.parse(resendBodies[resendBefore] ?? '{}');
