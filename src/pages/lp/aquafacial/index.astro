@@ -4,7 +4,7 @@ import FAQAccordion from '../../../components/lp/FAQAccordion.astro';
 import AquafacialResultsSection from '../../../components/lp/AquafacialResultsSection.astro';
 import { Image, getImage } from 'astro:assets';
 import { teresaPortrait } from '../../../lib/site-images';
-import { absoluteUrl, CONTACT_PHONE, TREATWELL_URL } from '../../../../shared/site';
+import { absoluteUrl, CONTACT_PHONE } from '../../../../shared/site';
 import heroTreatmentPhoto from '../../../assets/lp/aquafacial/aquafacial-behandlung-zuerich.webp';
 import resultGlowFace from '../../../assets/lp/aquafacial/results/aquafacial-result-glow-face.jpg';
 import resultHydratedSkin from '../../../assets/lp/aquafacial/results/aquafacial-result-hydrated-skin.jpg';
@@ -76,10 +76,11 @@ const benefits = [
   { title: 'Meist keine Ausfallzeit', text: 'Make-up kannst du direkt danach auftragen – ideal vor einem besonderen Anlass.' },
 ];
 
-// Studio facts in one hairline row; the review line links to its source.
+// Studio facts in one hairline row. The review line is plain text: no link to the Treatwell
+// marketplace, where visitors booking count as Treatwell customers (commission).
 const studioFacts = [
   { text: '20+ Jahre Erfahrung' },
-  { text: '4,8 aus 260+ Bewertungen auf Treatwell', href: TREATWELL_URL },
+  { text: '4,8 aus 260+ Bewertungen auf Treatwell' },
   { text: 'Bahnhofstrasse 94, 8001 Zürich' },
 ];
 
@@ -259,7 +260,7 @@ const structuredData = {
             <a href={whatsappHref} class="btn-link lp-hero-secondary" target="_blank" rel="noopener noreferrer" data-treatment={OFFER_LABEL} data-button-location="lp_hero_whatsapp" data-source="lp_hero">Kurze Frage? Per WhatsApp</a>
           </div>
 
-          <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><a href={TREATWELL_URL} target="_blank" rel="noopener noreferrer" data-button-location="lp_hero_reviews"><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</a></p>
+          <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><span><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</span></p>
         </div>
 
         <figure class="lp-hero-media">
@@ -398,11 +399,7 @@ const structuredData = {
           <ul class="lp-facts" aria-label="Studio und Bewertungen">
             {studioFacts.map((item) => (
               <li>
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" data-button-location="trust_reviews">{item.text}</a>
-                ) : (
-                  <span>{item.text}</span>
-                )}
+                <span>{item.text}</span>
               </li>
             ))}
           </ul>

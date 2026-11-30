@@ -281,7 +281,7 @@ assert(!lp.includes('Warum Aquafacial so beliebt ist'), 'Aquafacial LP must drop
 assert(!lp.includes('Warum Kundinnen die Aquafacial Behandlung anfragen'), 'Aquafacial LP must remove the old benefits headline');
 assert(!lp.includes('ohne übertriebene Versprechen und ohne Druck zur Sofortentscheidung'), 'Aquafacial LP must remove the requested benefits subheadline phrase');
 assert(lp.includes('Persönlich behandelt von Teresa Stimac'), 'Aquafacial LP must include the Teresa trust section');
-assert(lp.includes('<ul class="lp-facts"') && lp.includes('href={TREATWELL_URL}'), 'Aquafacial trust facts must link the review line to its Treatwell source');
+assert(lp.includes('<ul class="lp-facts"') && lp.includes("{ text: '4,8 aus 260+ Bewertungen auf Treatwell' }") && !lp.includes('TREATWELL_URL'), 'Aquafacial trust facts must show the review line as text, without a Treatwell marketplace link');
 assert(!lp.includes('lp-proof-grid'), 'Aquafacial LP must not repeat the proof numbers in a second grid');
 assert(lp.includes('Bereit für frischen Glow?'), 'Aquafacial closing band must lead with the outcome, not the price');
 assert(lp.includes('Tut Aquafacial weh oder wird die Haut rot?') && lp.includes('Wann sollte ich den Termin verschieben?'), 'Aquafacial FAQ must answer the sensation and postponement objections');

@@ -138,7 +138,9 @@ function jsonRow(columns: readonly string[]): string {
   }
   return `json('['||${chunks.join("||','||")}||']')`;
 }
-const jsonRows = (columns: readonly string[], from: string) => `(SELECT json_group_array(${jsonRow(columns)}) FROM (${from}))`;
+// json(...) keeps the JSON subtype across the subquery boundary: newer SQLite (3.54, bundled with
+// Node 22.23) otherwise embeds the array as a quoted string inside json_object.
+const jsonRows = (columns: readonly string[], from: string) => `json((SELECT json_group_array(${jsonRow(columns)}) FROM (${from})))`;
 function balancedSum(terms: readonly string[]): string {
   if (terms.length === 1) return terms[0];
   const middle = Math.floor(terms.length / 2);

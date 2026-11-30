@@ -91,12 +91,7 @@ body.page-contact {
   position: absolute;
   left: 18px;
   bottom: 18px;
-  transition: transform 0.45s var(--ease-expo), background-color 0.3s ease;
-}
-
-.kontakt-hero-rating:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 252, 249, 0.96);
+  margin: 0;
 }
 
 .kontakt-hero-rating-score {

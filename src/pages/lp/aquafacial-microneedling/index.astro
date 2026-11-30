@@ -12,7 +12,7 @@ import hautanalyseBeratungImage from '../../../assets/lp/aquafacial/hautanalyse-
 import postTreatmentGlowImage from '../../../assets/lp/aquafacial/post-treatment-glow-zuerich.webp';
 import personalTreatmentImage from '../../../assets/lp/aquafacial/personal-treatment-zuerich.webp';
 import teresaPortraitImage from '../../../assets/marketing/teresa_portrait.jpg';
-import { ADDRESS, OPENING_HOURS, TREATWELL_URL, absoluteUrl, bookingLinkForService } from '../../../../shared/site';
+import { ADDRESS, OPENING_HOURS, absoluteUrl, bookingLinkForService } from '../../../../shared/site';
 
 const PROMO_PRICE = 170;
 const REGULAR_PRICE = 250;
@@ -116,10 +116,11 @@ const expectationItems = [
   { title: 'Weitere Sitzungen', text: 'Für Glow kann eine einzelne Sitzung interessant sein. Bei Strukturthemen wird eine Serie vor Ort realistisch eingeordnet.' },
 ];
 
-// Studio facts in one hairline row; the review line links to its source.
+// Studio facts in one hairline row. The review line is plain text: no link to the Treatwell
+// marketplace, where visitors booking count as Treatwell customers (commission).
 const studioFacts = [
   { text: '20+ Jahre Erfahrung' },
-  { text: '4,8 aus 260+ Bewertungen auf Treatwell', href: TREATWELL_URL },
+  { text: '4,8 aus 260+ Bewertungen auf Treatwell' },
   { text: `${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}` },
 ];
 
@@ -251,7 +252,7 @@ const structuredData = {
             <WhatsAppButton variant="link" message={whatsappMessage} source="aquafacial_hero" label={SECONDARY_CTA_LABEL} />
           </div>
 
-          <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><a href={TREATWELL_URL} target="_blank" rel="noopener noreferrer" data-button-location="lp_hero_reviews"><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</a></p>
+          <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><span><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</span></p>
         </div>
 
         <figure class="lp-hero-media" aria-label={OFFER_LABEL}>
@@ -415,11 +416,7 @@ const structuredData = {
           <ul class="lp-checks lp-facts" aria-label="Studio und Bewertungen">
             {studioFacts.map((item) => (
               <li>
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" data-button-location="trust_reviews">{item.text}</a>
-                ) : (
-                  <span>{item.text}</span>
-                )}
+                <span>{item.text}</span>
               </li>
             ))}
           </ul>

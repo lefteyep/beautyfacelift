@@ -1,5 +1,5 @@
 ---
-import { absoluteUrl, CONTACT_WHATSAPP_URL, SERVICE_GROUPS, TREATWELL_URL } from '../../shared/site';
+import { absoluteUrl, CONTACT_WHATSAPP_URL, SERVICE_GROUPS } from '../../shared/site';
 import { beautySalon } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import { Image, getImage } from 'astro:assets';
@@ -298,7 +298,6 @@ const faqData = {
                 <div>
                     <h2 id="rv-title">4,8 Sterne aus <em>260+</em> Bewertungen</h2>
                 </div>
-                <a href={TREATWELL_URL} class="btn btn-secondary btn-arrow" target="_blank" rel="noopener" data-button-location="home_reviews_treatwell">Alle Bewertungen auf Treatwell</a>
             </div>
             <div class="rv-grid">
                 {reviews.map((review) => (

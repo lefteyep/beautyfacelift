@@ -141,7 +141,7 @@ assert(/\.lp-hero-media :global\(\.lp-hero-frame--needling\) \{\r?\n\s+opacity: 
 assert(/@media \(prefers-reduced-motion: reduce\) \{\r?\n\s+\.lp-hero-media :global\(\.lp-hero-frame\) \{\r?\n\s+animation: none;\r?\n\s+\}\r?\n\r?\n\s+\.lp-hero-media :global\(\.lp-hero-frame--needling\) \{\r?\n\s+display: none;/.test(lp), 'Reduced motion: no zoom, no crossfade, Carbon frame only');
 
 // Proof: the Treatwell rating line (4,8 from 261 reviews on 2026-10-31) instead of invented testimonials.
-assert(lp.includes('4,8</strong> aus 260+ Bewertungen auf Treatwell') && lp.includes('href={TREATWELL_URL}'), 'Carbon LP must show the Treatwell rating line with its source link');
+assert(lp.includes('<a href="#treatwell-reviews" data-button-location="lp_hero_reviews"><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</a>') && !lp.includes('TREATWELL_URL'), 'Carbon LP rating line must jump to the reviews on the page, never to the Treatwell marketplace');
 assert(!lp.includes('TestimonialStrip') && !lp.includes('testimonials'), 'Carbon LP must not carry testimonials');
 for (const name of ['Laura M.', 'Sandra B.', 'Marina K.']) {
   assert(!lp.includes(name), `Carbon LP must not keep the placeholder testimonial (${name})`);
@@ -314,7 +314,7 @@ assert(
 );
 assert(lp.includes('<h2 id="lp-reviews-title" class="lp-section-title">Echte Kundenerfahrungen</h2>'), 'Carbon LP reviews heading reads «Echte Kundenerfahrungen» (user, 2026-10-31)');
 assert(lp.includes('<p class="lp-section-lead">4,8 aus 260+ Bewertungen auf Treatwell. Eine Auswahl, wörtlich übernommen.</p>'), 'The reviews lead keeps the Treatwell source visible');
-assert(lp.includes('data-button-location="reviews_treatwell">Bewertung auf Treatwell</a>') && lp.includes('href={TREATWELL_URL}'), 'Every review must link its source on Treatwell');
+assert(lp.includes('<span class="lp-review-source">Bewertung auf Treatwell</span>'), 'Every review must name its source (Treatwell) as text');
 assert(lp.includes('data-reviews-toggle aria-controls="treatwell-reviews" aria-expanded="false" data-button-location="reviews_show_more" hidden>Weitere Bewertungen anzeigen</button>'), 'The show-more button must start hidden (all reviews show without JavaScript)');
 assert(lp.includes(".lp-reviews.is-collapsed .lp-review--more {") && lp.includes("section.classList.add('is-collapsed');"), 'Only the script collapses the extra reviews');
 assert(lp.indexOf('id="lp-trust-title"') < lp.indexOf('id="lp-reviews-title"') && lp.indexOf('id="lp-reviews-title"') < lp.indexOf('id={LEAD_FORM_TARGET_ID}'), 'Reviews sit between the trust section and the form');
