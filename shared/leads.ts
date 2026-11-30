@@ -85,7 +85,7 @@ export const CAMPAIGN_OFFERS = {
     label: 'Aquafacial Aktion',
   },
   carbon_microneedling: {
-    validUntil: '2026-11-30',
+    validUntil: '2026-12-24',
     bookingService: 'Carbon Microneedling',
     label: 'Carbon-Peeling + Microneedling Aktion',
   },
