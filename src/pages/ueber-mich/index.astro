@@ -1,5 +1,5 @@
 ---
-import { absoluteUrl, TREATWELL_URL } from '../../../shared/site';
+import { absoluteUrl } from '../../../shared/site';
 import { BUSINESS_ID, beautySalon } from '../../lib/schema';
 
 import Base from '../../layouts/Base.astro';
@@ -168,7 +168,6 @@ const structuredData = {
                     <h2 id="voices-title">Vertrauen, das man spürt</h2>
                     <p class="lead">4,8 aus 260+ Bewertungen auf Treatwell.</p>
                 </div>
-                <a href={TREATWELL_URL} class="btn btn-secondary btn-arrow" target="_blank" rel="noopener" data-button-location="about_reviews_treatwell">Alle Bewertungen</a>
             </div>
             <div class="ab-reviews">
                 {testimonials.map((item) => (

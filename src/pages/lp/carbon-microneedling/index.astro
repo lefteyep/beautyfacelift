@@ -26,7 +26,7 @@ import teresaPortraitImage from '../../../assets/marketing/teresa_portrait.jpg';
 // OpenStreetMap tiles (ODbL: the credit line under the image stays), Bahnhofstrasse 94 at 47.37598, 8.53968.
 // No live tiles, no cookies, no consent; the image links to Google Maps.
 import mapImage from '../../../assets/lp/carbon/map-bahnhofstrasse-94.webp';
-import { ADDRESS, OPENING_HOURS, TREATWELL_URL, absoluteUrl, bookingLinkForService } from '../../../../shared/site';
+import { ADDRESS, OPENING_HOURS, absoluteUrl, bookingLinkForService } from '../../../../shared/site';
 import { TREATWELL_REVIEWS } from './_reviews';
 
 const PROMO_PRICE = 175;
@@ -159,9 +159,10 @@ const reviewsInView = TREATWELL_REVIEWS.filter((review, index, all) => all.findI
 const reviewsToShow = [...reviewsInView, ...TREATWELL_REVIEWS.filter((review) => !reviewsInView.includes(review))];
 const moreReviews = TREATWELL_REVIEWS.length - REVIEWS_SHOWN;
 
-// Studio facts in one hairline row; the review line links to its source (Treatwell, 261 reviews on 2026-10-31).
+// Studio facts in one hairline row; the review line jumps to the reviews on this page (Treatwell, 261 reviews on 2026-10-31).
+// No link to the Treatwell marketplace: visitors booking there count as Treatwell customers (commission).
 const studioFacts = [
-  { text: '4,8 aus 260+ Bewertungen auf Treatwell', href: TREATWELL_URL },
+  { text: '4,8 aus 260+ Bewertungen auf Treatwell', href: '#treatwell-reviews' },
   { text: `${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}` },
 ];
 
@@ -283,7 +284,7 @@ const structuredData = {
           </div>
           {TREATWELL_SHOWS_PROMO && <p class="lp-hero-note">{TREATWELL_PROMO_HINT}</p>}
 
-          <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><a href={TREATWELL_URL} target="_blank" rel="noopener noreferrer" data-button-location="lp_hero_reviews"><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</a></p>
+          <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><a href="#treatwell-reviews" data-button-location="lp_hero_reviews"><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</a></p>
         </div>
 
         <figure class="lp-hero-media" aria-label={OFFER_LABEL}>
@@ -449,7 +450,7 @@ const structuredData = {
             {studioFacts.map((item) => (
               <li>
                 {item.href ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" data-button-location="trust_reviews">{item.text}</a>
+                  <a href={item.href} data-button-location="trust_reviews">{item.text}</a>
                 ) : (
                   <span>{item.text}</span>
                 )}
@@ -477,7 +478,7 @@ const structuredData = {
               <span class="lp-review-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span>
               <blockquote class="lp-review-text">{review.text}</blockquote>
               <p class="lp-review-meta">{review.name} · {reviewMonth(review.date)} · {review.treatment}</p>
-              <a class="lp-review-source" href={TREATWELL_URL} target="_blank" rel="noopener noreferrer" data-button-location="reviews_treatwell">Bewertung auf Treatwell</a>
+              <span class="lp-review-source">Bewertung auf Treatwell</span>
             </li>
           ))}
         </ul>
@@ -1856,13 +1857,6 @@ const structuredData = {
     justify-self: start;
     color: var(--text);
     font-size: var(--fs-small);
-    border-bottom: 1px solid var(--line-strong);
-    transition: color 0.3s ease, border-color 0.3s ease;
-  }
-
-  .lp-review-source:hover {
-    color: var(--clay);
-    border-color: currentColor;
   }
 
   .lp-reviews-more {

@@ -110,7 +110,7 @@ assert(
   'Aquafacial LP stacked hero must show lead, price, CTA and rating before the photo band',
 );
 assert(!/\.lp-hero-bullets\s*\{[^}]*display:\s*none;/.test(lp), 'Aquafacial LP hero bullets must stay visible on phones');
-assert(lp.includes('href={TREATWELL_URL}'), 'Aquafacial LP rating line and trust facts must link to the Treatwell source');
+assert(lp.includes('<span><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</span>') && !lp.includes('TREATWELL_URL'), 'Aquafacial LP rating line must be text, without a Treatwell marketplace link');
 assert(lp.includes('4,8</strong> aus 260+ Bewertungen auf Treatwell'), 'Aquafacial LP must show the rating line under the hero CTAs');
 
 // Styling: tokens only, pill buttons, no inline styles.
