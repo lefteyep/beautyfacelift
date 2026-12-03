@@ -136,6 +136,22 @@ function legacyPathRedirect(request: Request): Response | null {
   return Response.redirect(url.toString(), 301);
 }
 
+// The Aquafacial + Microneedling offer (CHF 170 statt 250) ended on 2026-11-14. Its ad page stays in the repo, but
+// visitors are sent to the current Carbon offer (user's decision, 2026-12-04). Temporary (302) so the page can
+// come back with a new offer; campaign parameters are kept. Remove this entry to show the page again.
+const ENDED_OFFER_PAGE_REDIRECTS: Record<string, string> = {
+  '/lp/aquafacial-microneedling/': '/lp/carbon-microneedling/',
+};
+
+function endedOfferRedirect(request: Request): Response | null {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
+  const url = new URL(request.url);
+  const path = canonicalPath(url.pathname) ?? url.pathname;
+  if (!Object.prototype.hasOwnProperty.call(ENDED_OFFER_PAGE_REDIRECTS, path)) return null;
+  url.pathname = ENDED_OFFER_PAGE_REDIRECTS[path];
+  return Response.redirect(url.toString(), 302);
+}
+
 function trailingSlashRedirect(request: Request): Response | null {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null;
   const url = new URL(request.url);
@@ -254,7 +270,7 @@ function isDocumentPath(pathname: string): boolean {
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const redirect = oldSiteRedirect(request) ?? canonicalHostRedirect(request) ?? legacyPathRedirect(request) ?? trailingSlashRedirect(request);
+    const redirect = oldSiteRedirect(request) ?? canonicalHostRedirect(request) ?? legacyPathRedirect(request) ?? endedOfferRedirect(request) ?? trailingSlashRedirect(request);
     if (redirect) return redirect;
 
     const url = new URL(request.url);
