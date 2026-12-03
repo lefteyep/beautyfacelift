@@ -35,6 +35,13 @@ const cases: Array<[string, number, string | null]> = [
   ['https://beautyfacelift-zuerich.ch/kontakt', 301, `${N}/kontakt/`],
   ['https://beautyfacelift-zuerich.ch/ueber-uns/', 301, `${N}/ueber-mich/`],
   ['https://beautyfacelift-zuerich.ch/kontakt/', 200, null],
+  // Ended combo offer: its ad page sends visitors to the Carbon offer in one hop and keeps campaign parameters.
+  ['https://beautyfacelift-zuerich.ch/lp/aquafacial-microneedling/', 302, `${N}/lp/carbon-microneedling/`],
+  ['https://beautyfacelift-zuerich.ch/lp/aquafacial-microneedling', 302, `${N}/lp/carbon-microneedling/`],
+  ['https://beautyfacelift-zuerich.ch/lp/aquafacial-microneedling/index.html', 302, `${N}/lp/carbon-microneedling/`],
+  ['https://beautyfacelift-zuerich.ch/lp/aquafacial-microneedling/?utm_source=meta&fbclid=abc', 302, `${N}/lp/carbon-microneedling/?utm_source=meta&fbclid=abc`],
+  ['https://beautyfacelift-zuerich.ch/lp/carbon-microneedling/', 200, null],
+  ['https://beautyfacelift-zuerich.ch/lp/aquafacial/', 200, null],
 ];
 let fails = 0;
 for (const [url, status, location] of cases) {

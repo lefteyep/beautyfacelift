@@ -192,6 +192,8 @@ All five pages share the Atelier Glow ad-page standard (PR #27, #28). The Aquafa
 | Microneedling LP | /lp/microneedling/ | Sie |
 | Peeling LP | /lp/peeling/ | Sie |
 
+**Combo page redirected (2026-12-04):** the combo offer (CHF 170 statt 250) ended on 2026-11-14. The Worker sends `/lp/aquafacial-microneedling/` to `/lp/carbon-microneedling/` with a temporary 302 and keeps campaign parameters (`ENDED_OFFER_PAGE_REDIRECTS` in `worker/index.ts`, user's decision). The page source and its QA script stay; remove the map entry to show the page again with a new, confirmed end date.
+
 ## SEO & AIO Status
 
 | Feature | Status | Details |
