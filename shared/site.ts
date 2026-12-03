@@ -19,6 +19,14 @@ export const TREATWELL_BOOKING_URL = 'https://buchung.treatwell.ch/ort/beauty-fa
 // service already in the basket; the Worker accepts it as a booking destination for this venue only.
 export const TREATWELL_AVAILABILITY_URL = 'https://buchung.treatwell.ch/availability';
 export const TREATWELL_VENUE_ID = '301542';
+// The tags of Treatwell's own booking link for this venue (Connect: Einstellungen > Online-Buchung >
+// Buchungslink; named as the right link by Treatwell's account manager on 2026-12-01). The booking bridge
+// sends these to Treatwell and keeps the ad's campaign parameters on our side.
+export const TREATWELL_BOOKING_LINK_PARAMS = {
+  utm_source: 'widget',
+  utm_medium: 'partners',
+  utm_campaign: 'website_sharing',
+} as const;
 export const AESTHETIKA_BOOKING_URL = TREATWELL_BOOKING_URL;
 export const TREATWELL_URL = 'https://www.treatwell.ch/ort/beauty-face-lift/';
 

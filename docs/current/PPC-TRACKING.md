@@ -151,7 +151,7 @@ Historical Google Ads recommendations below are not current account configuratio
 - Open a landing page with UTMs and `fbclid`, then click a booking CTA.
 - After marketing consent, confirm server events include `_fbp` and `_fbc`; `_fbc` should be created from `fbclid` if the cookie was not already present.
 - Confirm `booking_button_click` fires before navigation to `/termin/`.
-- Confirm `/termin/` appends UTMs and `service` to the Treatwell URL.
+- Confirm `/termin/` sends Treatwell the tags of its own booking link (`utm_source=widget&utm_medium=partners&utm_campaign=website_sharing`) and does not pass the ad's UTMs, click ids or `service` on to Treatwell (since 2026-12-03; they stay in our own events).
 - Confirm `treatwell_outbound_click` and `Schedule` fire once before redirect.
 - With consent denied, confirm no Meta Pixel, GTM, or `/api/track` marketing event fires.
 - With consent granted, confirm Meta Pixel browser events and CAPI events fire.

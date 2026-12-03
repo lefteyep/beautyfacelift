@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { beautySalon } from '../../lib/schema';
-import { TREATWELL_AVAILABILITY_URL, TREATWELL_BOOKING_URL, TREATWELL_VENUE_ID,
+import { TREATWELL_AVAILABILITY_URL, TREATWELL_BOOKING_LINK_PARAMS, TREATWELL_BOOKING_URL, TREATWELL_VENUE_ID,
     BOOKING_FORWARD_KEYS, } from '../../../shared/site';
 
 const bookingForwardKeys = [...BOOKING_FORWARD_KEYS];
@@ -77,7 +77,7 @@ const structuredData = {
     </section>
 </Base>
 
-<script is:inline define:vars={{ bookingTargetUrl: TREATWELL_BOOKING_URL, bookingForwardKeys, treatwellServiceDetailsByService, treatwellAvailabilityUrl: TREATWELL_AVAILABILITY_URL, treatwellVenueId: TREATWELL_VENUE_ID, treatwellTimeSelectionByService }}>
+<script is:inline define:vars={{ bookingTargetUrl: TREATWELL_BOOKING_URL, bookingForwardKeys, treatwellServiceDetailsByService, treatwellAvailabilityUrl: TREATWELL_AVAILABILITY_URL, treatwellVenueId: TREATWELL_VENUE_ID, treatwellTimeSelectionByService, treatwellBookingLinkParams: TREATWELL_BOOKING_LINK_PARAMS }}>
     (function() {
         var fallbackLink = document.getElementById('treatwell-booking-link');
         var status = document.getElementById('booking-forward-status');
@@ -107,14 +107,10 @@ const structuredData = {
         var metaClickIdPattern = /^[A-Za-z0-9._:-]{1,480}$/;
         var metaTestEventCodeStorageKey = 'bfl_meta_test_event_code';
         var metaTestEventCodePattern = /^TEST[A-Za-z0-9_-]{3,64}$/;
-        bookingForwardKeys.forEach(function(key) {
-            var value = currentParams.get(key);
-            if (!value && typeof storedParams[key] === 'string') {
-                value = storedParams[key];
-            }
-            if (value) {
-                target.searchParams.set(key, value);
-            }
+        // Treatwell gets the tags of its own booking link. The ad's campaign and click parameters stay on this
+        // site (campaignParams() below sends them with our own events) and are not passed on to Treatwell.
+        Object.keys(treatwellBookingLinkParams).forEach(function(key) {
+            target.searchParams.set(key, treatwellBookingLinkParams[key]);
         });
 
         var serviceDetailsId = Object.prototype.hasOwnProperty.call(treatwellServiceDetailsByService, currentService)
