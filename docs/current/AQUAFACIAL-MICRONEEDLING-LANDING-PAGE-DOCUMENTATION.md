@@ -106,7 +106,7 @@ Live since 2026-10-07 (PR #28, merge `bbdc22c`). Same quality bar as the approve
 - Traffic sources: primarily paid social and paid search, especially Meta Ads, Google Ads, TikTok Ads and retargeting. Organic traffic is secondary because `/lp/` routes are intentionally noindexed.
 - Campaign status: live.
 
-The page follows a single-offer strategy: one treatment combination, one Zurich-focused audience, one main action. The main action is booking the treatment through the prepared `/termin/` bridge, which passes the service, offer and price into the Treatwell booking flow.
+The page follows a single-offer strategy: one treatment combination, one Zurich-focused audience, one main action. The main action is booking the treatment through the prepared `/termin/` bridge, which opens the matching service on Treatwell and sends Treatwell the tags of its own booking link (no offer, price or campaign parameters since 2026-12-03).
 
 ## 2. Campaign Details
 

@@ -89,7 +89,7 @@ npm run launch:check
 npx wrangler deploy --dry-run
 ```
 
-Run all of them before asking for a release. The Lead-Cockpit branches add `npm run qa:leads` and `npm run harness:*`.
+Run all of them before asking for a release. The Lead-Cockpit adds `npm run qa:leads` and `npm run harness:*`.
 
 ### Release workflow
 
@@ -106,7 +106,7 @@ Run all of them before asking for a release. The Lead-Cockpit branches add `npm 
 - **Treatment pages:** `src/components/ServiceHubPage.astro` renders the six service hubs; `src/components/treatment/*` is the kit for treatment detail pages.
 - **Ad landing pages:** `src/pages/lp/*` and `src/components/lp/*` (`/lp/aquafacial/` in "du", the others in "Sie"). The Aquafacial, combo and Carbon pages are locked by the `qa:*-lp` scripts, Microneedling and Peeling by `qa:simple-lps`.
 - **`src/lib/track.ts`:** consent-gated Pixel/GTM, CAPI dedupe and lead events (the combo page queues its lead and `/kontakt/danke/` counts it).
-- **`worker/routes/contact.ts`:** form parsing, validation, Turnstile, Resend mail. **`worker/leads/*`, `worker/email/*`, `worker/cron/*`:** the Lead-Cockpit (PR branches).
+- **`worker/routes/contact.ts`:** form parsing, validation, Turnstile, Resend mail. **`worker/leads/*`, `worker/email/*`, `worker/cron/*`:** the Lead-Cockpit (on `master` since PR #62).
 
 ### Design and copy rules (client-mandated)
 

@@ -229,7 +229,8 @@ assert(lp.includes('Anfrage wird gesendet'), 'Aquafacial form must expose a load
 assert(lp.includes('Vielen Dank! Deine Anfrage ist eingegangen.'), 'Aquafacial form must expose the requested success message');
 assert(lp.includes('Leider konnte deine Anfrage gerade nicht gesendet werden.'), 'Aquafacial form must expose the requested error message');
 assert(lp.includes('Direkt online buchen'), 'Treatwell CTA must be available only as a secondary action after success/lower on page');
-assert(lp.includes('https://buchung.treatwell.ch/ort/beauty-face-lift/?service=Aquafacial+Aktion&offer=aquafacial-aktion&price=99#serviceDetails=TR4122487'), 'After-submit Treatwell link must use the requested destination');
+assert(lp.includes('`${TREATWELL_BOOKING_URL}?${new URLSearchParams(TREATWELL_BOOKING_LINK_PARAMS).toString()}#serviceDetails=TR4122487`'), 'After-submit Treatwell link must open the service panel with the tags of the Treatwell booking link');
+assert(!lp.includes('offer=aquafacial-aktion&price=99'), 'After-submit Treatwell link must not pass our offer parameters to Treatwell');
 const fetchIndex = lp.indexOf('const response = await fetch(form.action');
 const responseOkIndex = lp.indexOf('if (!response.ok)');
 const successShownIndex = lp.indexOf('success.hidden = false');

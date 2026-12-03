@@ -1,6 +1,6 @@
 # Project Status — beautyfacelift-zuerich.ch
 
-**Last updated:** 30 October 2026
+**Last updated:** 3 December 2026
 
 This file is the current status source of truth. Historical implementation notes live under `docs/archive/`.
 
@@ -10,11 +10,11 @@ Latest release notes: [RELEASE-2026-05-08-live-update.md](../archive/releases/RE
 
 ## Current state — cockpit pilot live (agency only), 30 October 2026
 
-- **Production:** `e2e53d7`. PR #62 (`codex/cockpit-pilot`, "Cockpit pilot: agency cockpit with manual recovery and guarded D1 operations") was merged into `master` on 2026-10-30. GitHub marked #55 and #56 as merged by that; #57 is superseded and closed separately (its only extra content is the login note, now in [LEAD-COCKPIT.md](LEAD-COCKPIT.md#access-application-created-2026-10-30)).
+- **Production:** `master` after PR #87 (2026-12-03; the booking bridge sends Treatwell its own booking-link tags). Cockpit history: `e2e53d7`, PR #62 (`codex/cockpit-pilot`, "Cockpit pilot: agency cockpit with manual recovery and guarded D1 operations") was merged into `master` on 2026-10-30. GitHub marked #55 and #56 as merged by that; #57 is superseded and closed separately (its only extra content is the login note, now in [LEAD-COCKPIT.md](LEAD-COCKPIT.md#access-application-created-2026-10-30)).
 - **Deploy:** GitHub Actions run [40996067370](https://github.com/lefteyep/beautyfacelift/actions/runs/40996067370) succeeded: `npm run validate` green, D1 migration `0001_leads.sql` applied to `beautyfacelift-leads` (the first CI migration), Worker version `01404b09-3727-4a67-81e8-ef592093e609` and the cron trigger `*/15 * * * *` deployed.
 - **Verified on production (2026-10-30):** public pages answer 200; anonymous `/admin/` and `/admin/leads/` answer 302 to `mediapaulo.cloudflareaccess.com`; D1 has the tables `leads`, `lead_events` and `d1_migrations` (the lead tables are empty).
 - **Cockpit access:** the cockpit pilot is live behind Cloudflare Access, agency-only (`mediapaulo@gmail.com`). Login is a one-time PIN by e-mail with a 2-week session (user decision 2026-10-30). The Worker secret `LEADS_SIGNING_SECRET` is set. Details: [LEAD-COCKPIT.md](LEAD-COCKPIT.md).
-- **Lead capture:** `LEADS_CAPTURE` was `off` at the 2026-10-30 deploy and is switched `on` by the configuration PR from `codex/leads-capture-on`. With capture on, public enquiries are stored in D1 before the owner e-mail is sent; a storage failure is logged and reported to `LEADS_ALERT_TO` after the owner mail attempt and never blocks the enquiry; the manual entry page `/admin/leads/new/` becomes usable. The owner e-mail is unchanged.
+- **Lead capture:** `LEADS_CAPTURE` is `on` since PR #64 (2026-10-30). With capture on, public enquiries are stored in D1 before the owner e-mail is sent; a storage failure is logged and reported to `LEADS_ALERT_TO` after the owner mail attempt and never blocks the enquiry; the manual entry page `/admin/leads/new/` becomes usable. The owner e-mail is unchanged.
 - **Stays off:** reminders (`LEADS_REMINDERS=off`), data operations (`LEADS_DATA_OPERATIONS=off`) and customer confirmations (`LEADS_CUSTOMER_MAILS` unset). `LEADS_FORWARD_TO`, `LEADS_NUDGE_TO`, `LEADS_ALERT_TO`, `LEADS_DATA_OPERATORS` and `ACCESS_ALLOWED_EMAILS` are all `mediapaulo@gmail.com`. Teresa is not informed and gets no cockpit link.
 - **Next:** see [TODO.md](TODO.md): labelled test enquiry, reminders activation, remaining privacy items (deletion executor, monitoring owner), storage alert activation, campaign (user).
 
@@ -153,7 +153,7 @@ All main pages use the "Atelier Glow" system (October 2026). There are no overli
 | Massage Zürich Bahnhofstrasse | /behandlungen/massage-zuerich-bahnhofstrasse/ | Service hub with a typographic hero, price rows and spec list |
 | About | /ueber-mich/ | Portrait hero, story with stats, four principles, three reviews, studio CTA, Person schema |
 | Kontakt | /kontakt/ | Contact tiles; enquiry form with an unchanged field/Turnstile/tracking contract; location and hours; 6 FAQs |
-| Booking | /termin/ | Noindex Treatwell forwarding bridge with attribution handoff (IDs and script unchanged) |
+| Booking | /termin/ | Noindex Treatwell forwarding bridge; sends Treatwell `utm_source=widget`, `utm_medium=partners`, `utm_campaign=website_sharing`; ad UTMs and click ids stay in our own events (since 2026-12-03, PR #87) |
 | Booking confirmation | /buchung-bestaetigt/ | Legacy first-party booking confirmation; not the active Treatwell conversion source |
 | FAQ hub | /haeufige-fragen/ | 20 FAQs in 4 groups with a sticky topic index |
 | Impressum | /impressum/ | Layout refresh only; legal text unchanged |

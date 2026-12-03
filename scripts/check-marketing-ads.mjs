@@ -39,7 +39,7 @@ expectIncludes(
 expectIncludes(
   'shared/site.ts',
   "return `/termin/?${params.toString()}`;",
-  'service-specific booking links must go through /termin/ so attribution can be forwarded.',
+  'service-specific booking links must go through /termin/ so the bridge can track the click and tag the Treatwell link.',
 );
 
 expectIncludes(

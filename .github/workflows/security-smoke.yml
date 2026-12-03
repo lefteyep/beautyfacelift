@@ -11,6 +11,9 @@ on:
     # Every Monday 06:00 UTC against production; a failure emails the repository owner.
     - cron: '0 6 * * 1'
 
+permissions:
+  contents: read
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -30,4 +33,6 @@ jobs:
 
       - name: Run security smoke checks
         # Scheduled runs have no inputs, so they fall back to production.
-        run: npm run smoke:security -- --base-url "${{ inputs.base_url || 'https://beautyfacelift-zuerich.ch' }}"
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://beautyfacelift-zuerich.ch' }}
+        run: npm run smoke:security -- --base-url "$BASE_URL"

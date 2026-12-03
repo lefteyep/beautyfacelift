@@ -58,7 +58,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     {
         slug: 'was-ist-aquafacial',
         href: '/blog/was-ist-aquafacial/',
-        title: 'Was ist Aquafacial? Alles was Sie wissen müssen',
+        title: 'Was ist Aquafacial? Alles, was Sie wissen müssen',
         excerpt: 'Vom 3-Schritte-Ablauf bis zum Glow-Effekt: alles Wissenswerte über die Gesichtsbehandlung, ihre Varianten und Kosten.',
         category: 'Behandlungswissen',
         publishDate: '2026-03-05',
