@@ -323,7 +323,7 @@ assert(lp.indexOf('id="lp-trust-title"') < lp.indexOf('id="lp-reviews-title"') &
 assert(termin.includes('TREATWELL_BOOKING_URL'), 'Booking bridge must use the Treatwell booking URL constant');
 assert(termin.includes('booking-forward-offer'), 'Booking bridge must expose promo context to users');
 assert(termin.includes("offer === 'carbon-microneedling-aktion' && price === '175'"), 'Booking bridge must recognize the Carbon offer parameter');
-assert(termin.includes('Aktion: Carbon-Peeling + Microneedling für CHF 175 statt CHF 250 wird an Treatwell übergeben.'), 'Booking bridge must show the Carbon offer note');
+assert(termin.includes('Aktion: Carbon-Peeling + Microneedling für CHF 175 statt CHF 250.'), 'Booking bridge must show the Carbon offer note');
 assert(termin.includes("'Carbon Microneedling': 'TR4124153'"), 'Booking bridge must open the Carbon Treatwell service detail');
 assert(termin.includes("'Aquafacial + Microneedling': 'TR4124140'"), 'Booking bridge must keep the Aquafacial service detail');
 // Since 2026-11-15 (user) the Carbon offer skips the service panel and opens Treatwell's time selection.

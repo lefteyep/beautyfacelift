@@ -1,12 +1,12 @@
 # TODO — beautyfacelift-zuerich.ch
 
-**Last updated:** 30 October 2026
+**Last updated:** 3 December 2026
 
 ## Current priority — agency pilot live, then activation steps
 
 - [x] **Controlled cockpit rollout (stage 5), done 2026-10-30:** PR #62 merged into `master` as `e2e53d7`; deploy run [40996067370](https://github.com/lefteyep/beautyfacelift/actions/runs/40996067370) succeeded (`npm run validate` green, D1 migration `0001_leads.sql` applied to `beautyfacelift-leads`, Worker version `01404b09-3727-4a67-81e8-ef592093e609`, cron `*/15 * * * *`). Verified on production: public pages 200; anonymous `/admin/` and `/admin/leads/` → 302 to `mediapaulo.cloudflareaccess.com`; D1 tables `leads`, `lead_events`, `d1_migrations` (the lead tables are empty). GitHub marked #55 and #56 as merged; #57 is superseded and closed separately.
 - [x] Cockpit login, user decision 2026-10-30: one-time PIN by e-mail, session 2 weeks, agency-only (see [LEAD-COCKPIT.md](LEAD-COCKPIT.md#access-application-created-2026-10-30)).
-- [ ] **Capture on (this config PR, `codex/leads-capture-on`):** `LEADS_CAPTURE` `on`; `LEADS_REMINDERS` and `LEADS_DATA_OPERATIONS` stay `off`, `LEADS_CUSTOMER_MAILS` stays unset, recipients unchanged. Needs review and the user's explicit merge/deploy approval.
+- [x] **Capture on (PR #64, merged 2026-10-30):** `LEADS_CAPTURE` `on`; `LEADS_REMINDERS` and `LEADS_DATA_OPERATIONS` stay `off`, `LEADS_CUSTOMER_MAILS` stays unset, recipients unchanged.
 - [ ] Labelled test enquiry after capture is live: the lead appears in the cockpit and the owner e-mail arrives as before.
 - [ ] Reminders activation (`LEADS_REMINDERS`), a separate reviewed change; recipients stay agency-only.
 - [ ] Privacy for stored leads: retention decided 2026-10-30 (24 months after last contact, earlier on request) and published on the privacy page (`src/pages/datenschutz/index.astro`, section 4) with the capture-on PR; the agency is described without name; IP/User-Agent are stated as not stored in D1. Still open: who executes deletions (manual procedure, `LEADS_DATA_OPERATIONS` off) and the monitoring owner.
@@ -120,14 +120,14 @@ GitHub reports `master` as unprotected at this review. The new workflow blocks d
 - [x] Aquafacial LP "statt CHF 180": the user decided on 2026-10-10 to keep the "statt" prices as they are.
 - [ ] Treatwell: create a "Aquafacial Aktion – 60 Min. – CHF 99" service so the post-form link opens the advertised offer
 - [ ] Treatwell: create the "Aquafacial + Microneedling – 90 Min. – CHF 170" offer. Since the 2026-10-10 lead-first rebuild the combo ad page only links to Treatwell after a request ("Direkt online buchen"); until the offer exists that link shows Treatwell's CHF 200 sale price. The user takes this on (2026-10-10).
-- [x] Review count aligned site-wide to 4,8 / 260+ on 2026-11-01 (Treatwell 261 on 2026-10-31); the ad pages and contact page link to Treatwell. Re-check the count with the next ad-page change.
+- [x] Review count aligned site-wide to 4,8 / 260+ on 2026-11-01 (Treatwell 261 on 2026-10-31); the rating is shown as text; no visible link goes to the Treatwell marketplace (PR #85). Re-check the count with the next ad-page change.
 - [ ] Keep or replace the "90 Prozent von deinem Selfie" quote (du-voice on a Sie-voice site)
 - [ ] Book a half-day studio photo shoot (Teresa at work, hands, products, room) to replace AI-looking stock imagery
 - [ ] Old WordPress site `beautyfacelift.ch`: **decided on 2026-10-20 to shut it down before the Meta campaign starts** (the user does this). Recommendation: 301 every old URL to its counterpart on the new domain instead of switching the site off, and update the Google Business Profile link at the same time. The redirect map is live in the Worker (PR #53) and stays inert until the DNS moves; the steps and the after-switch checklist are in [OLD-SITE-SHUTDOWN.md](OLD-SITE-SHUTDOWN.md). It still sends Leads to the same Meta Pixel until then.
 - [x] Ad pages, reference prices, decided by the user on 2026-10-10: the "statt" prices stay as they are. Earlier note: "statt CHF 250.–" (combo) and "statt CHF 220.–" / "Sie sparen CHF 51" (Carbon) need the same reference-price proof and an end date as the Aquafacial "statt CHF 180.–" (Swiss price-indication rules). There is also a conflict: the Microneedling page, `/behandlungen/vergleich/` and the Microneedling FAQ list "Carbon Laser + Microneedling" at **CHF 250**, while the Carbon ad page uses CHF 220 as its reference price.
   - Answer from the agency on 2026-10-07: both ad prices are time-limited campaign offers, promoted through the Meta campaigns.
   - Still open: each campaign needs an end date. A "statt" reference price should be the price actually charged before the campaign. If Carbon Laser + Microneedling regularly costs CHF 250, "statt CHF 220" understates the saving, so align one of the two
-  - Carbon resolved on 2026-10-31: the Carbon ad page now says CHF 175 statt CHF 250 (the Treatwell regular price), valid until 30 November 2026 ([META-CAMPAIGN-CARBON-MICRONEEDLING.md](META-CAMPAIGN-CARBON-MICRONEEDLING.md)).
+  - Carbon resolved on 2026-10-31: the Carbon ad page now says CHF 175 statt CHF 250 (the Treatwell regular price), valid until 24 December 2026 (extended on 2026-11-18, PR #86) ([META-CAMPAIGN-CARBON-MICRONEEDLING.md](META-CAMPAIGN-CARBON-MICRONEEDLING.md)).
 - [x] Combo enquiry emails (PR #51): the subject is now "Neue Kombi-Anfrage: Aquafacial + Microneedling – Name", so Teresa and the agency can filter the campaign, and the empty "Zeitwunsch: Nicht angegeben" row is gone (the combo form has no time field). Before, the subject only named the topic.
 - [x] Carbon ad page: the three unverified client quotes are gone (2026-10-31); the page shows the Treatwell rating line instead.
 - [ ] Carbon campaign, Meta (package 3): optimise on the standard `Schedule` event sent by `/termin/` (booking goal); optionally create the custom conversion «BFL – Schedule – Carbon» (`Schedule`, URL contains `carbon-microneedling-aktion`) in Events Manager. Completed Treatwell bookings are not measurable; count them from Teresa's Treatwell calendar.

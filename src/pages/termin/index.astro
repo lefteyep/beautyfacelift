@@ -128,10 +128,10 @@ const structuredData = {
         var price = currentParams.get('price') || storedParams.price || '';
         if (offerNote && offer === 'carbon-microneedling-aktion' && price === '175') {
             offerNote.hidden = false;
-            offerNote.textContent = 'Aktion: Carbon-Peeling + Microneedling für CHF 175 statt CHF 250 wird an Treatwell übergeben.';
+            offerNote.textContent = 'Aktion: Carbon-Peeling + Microneedling für CHF 175 statt CHF 250.';
         } else if (offerNote && offer === 'aquafacial-microneedling-aktion' && price === '170') {
             offerNote.hidden = false;
-            offerNote.textContent = 'Aktion: Aquafacial + Microneedling für CHF 170 statt CHF 250 wird an Treatwell übergeben.';
+            offerNote.textContent = 'Aktion: Aquafacial + Microneedling für CHF 170 statt CHF 250.';
         }
         if (status) {
             status.textContent = 'Weiterleitung zu Treatwell wird vorbereitet...';

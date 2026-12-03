@@ -19,8 +19,8 @@ Use this page to choose the right document quickly.
 | OpenAI Codex: setup notes and the start prompt | [current/CODEX-START.md](current/CODEX-START.md) |
 | Project overview and commands | [../README.md](../README.md) |
 | Agent rules: safety model, deployment rule, and the project context (commands, release gates, client design rules, gotchas) | [../AGENTS.md](../AGENTS.md) |
-| Lead-Cockpit: current scope and pre-rollout gates (original approved plan archived; #55–#57 unmerged) | [current/LEAD-COCKPIT-PLAN.md](current/LEAD-COCKPIT-PLAN.md) |
-| Cockpit implementation/runbook (unreleased; login selected, Access configuration draft only) | [current/LEAD-COCKPIT.md](current/LEAD-COCKPIT.md) |
+| Lead-Cockpit: current scope and pre-rollout gates (original approved plan archived; Phase 1 live since 2026-10-30, PR #62) | [current/LEAD-COCKPIT-PLAN.md](current/LEAD-COCKPIT-PLAN.md) |
+| Cockpit implementation/runbook (live since 2026-10-30, agency only) | [current/LEAD-COCKPIT.md](current/LEAD-COCKPIT.md) |
 | Current launch/status snapshot | [current/STATUS.md](current/STATUS.md) |
 | Open operational work | [current/TODO.md](current/TODO.md) |
 | Local setup and production config | [current/SETUP.md](current/SETUP.md) |
@@ -28,7 +28,7 @@ Use this page to choose the right document quickly.
 | Tracking and paid ads setup | [current/PPC-TRACKING.md](current/PPC-TRACKING.md) |
 | Google Tag Manager and GA4 (IDs, container as code, consent) | [current/tracking/GOOGLE-ANALYTICS-GTM.md](current/tracking/GOOGLE-ANALYTICS-GTM.md) |
 | Meta campaign plan for the Aquafacial + Microneedling offer (questions, unit economics, measurement checklist, structure, creative, launch plan, risks) | [current/META-CAMPAIGN-AQUAFACIAL-MICRONEEDLING.md](current/META-CAMPAIGN-AQUAFACIAL-MICRONEEDLING.md) |
-| Meta campaign for the Carbon-Peeling + Microneedling offer (CHF 175 statt 250 until 30.11.2026: offer facts with sources, page contract, tracking, launch gates) | [current/META-CAMPAIGN-CARBON-MICRONEEDLING.md](current/META-CAMPAIGN-CARBON-MICRONEEDLING.md) |
+| Meta campaign for the Carbon-Peeling + Microneedling offer (CHF 175 statt 250 until 24.12.2026: offer facts with sources, page contract, tracking, launch gates) | [current/META-CAMPAIGN-CARBON-MICRONEEDLING.md](current/META-CAMPAIGN-CARBON-MICRONEEDLING.md) |
 | Security actions | [current/SECURITY.md](current/SECURITY.md) |
 | Lead cockpit `/admin/leads/`: Cloudflare Access, configuration, routes, status model, local development, go-live checklist | [current/LEAD-COCKPIT.md](current/LEAD-COCKPIT.md) |
 | Sitemap and indexable routes | [current/SITEMAP.md](current/SITEMAP.md) |

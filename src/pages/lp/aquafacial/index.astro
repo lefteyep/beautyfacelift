@@ -4,7 +4,7 @@ import FAQAccordion from '../../../components/lp/FAQAccordion.astro';
 import AquafacialResultsSection from '../../../components/lp/AquafacialResultsSection.astro';
 import { Image, getImage } from 'astro:assets';
 import { teresaPortrait } from '../../../lib/site-images';
-import { absoluteUrl, CONTACT_PHONE } from '../../../../shared/site';
+import { absoluteUrl, CONTACT_PHONE, TREATWELL_BOOKING_LINK_PARAMS, TREATWELL_BOOKING_URL } from '../../../../shared/site';
 import heroTreatmentPhoto from '../../../assets/lp/aquafacial/aquafacial-behandlung-zuerich.webp';
 import resultGlowFace from '../../../assets/lp/aquafacial/results/aquafacial-result-glow-face.jpg';
 import resultHydratedSkin from '../../../assets/lp/aquafacial/results/aquafacial-result-hydrated-skin.jpg';
@@ -21,7 +21,9 @@ const PRIMARY_CTA_LABEL = 'Unverbindlich Termin anfragen';
 const SEO_TITLE = 'Aquafacial Aktion Zürich | CHF 99 statt CHF 180 | Beauty Face Lift';
 const META_DESCRIPTION = 'Professionelle Aquafacial Behandlung in Zürich: Cleansing, Fruchtsäurepeeling und Hyaluron Booster für CHF 99 statt CHF 180. Jetzt unverbindlich anfragen.';
 const OG_DESCRIPTION = '1-stündige Aquafacial Behandlung mit Cleansing, Fruchtsäurepeeling und Hyaluron Booster bei Beauty Face Lift Zürich. Jetzt unverbindlich anfragen.';
-const TREATWELL_SUCCESS_HREF = 'https://buchung.treatwell.ch/ort/beauty-face-lift/?service=Aquafacial+Aktion&offer=aquafacial-aktion&price=99#serviceDetails=TR4122487';
+// Direct link to the venue page with the service panel open. It carries the tags of Treatwell's own booking
+// link (see TREATWELL_BOOKING_LINK_PARAMS), not our offer or campaign parameters.
+const TREATWELL_SUCCESS_HREF = `${TREATWELL_BOOKING_URL}?${new URLSearchParams(TREATWELL_BOOKING_LINK_PARAMS).toString()}#serviceDetails=TR4122487`;
 const WHATSAPP_MESSAGE = 'Hallo Beauty Face Lift, ich interessiere mich für die Aquafacial Aktion für CHF 99 statt CHF 180 und möchte gerne einen Termin anfragen.';
 const whatsappHref = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, '')}?${new URLSearchParams({ text: WHATSAPP_MESSAGE }).toString()}`;
 

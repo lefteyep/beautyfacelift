@@ -13,6 +13,8 @@ import { CANONICAL_HOST, TEMP_WORKERS_DEV_HOST, WWW_HOST } from '../shared/site'
 const router = Router();
 const DOCUMENT_ASSET_RELEASE_KEY = '2026-05-26-contact-layout-003';
 const AQUAFACIAL_HERO_ASSET_PREFIX = '/assets/lp-aquafacial/';
+// Astro's build output: every file name carries a content hash, so a changed file gets a new URL.
+const HASHED_BUILD_ASSET_PREFIX = '/_astro/';
 const LONG_LIVED_STATIC_ASSET_CACHE = 'public, max-age=31536000, immutable';
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
@@ -158,7 +160,7 @@ function withSecurityHeaders(response: Response, request: Request): Response {
     headers.set('Cache-Control', 'no-store');
   }
 
-  if (isAquafacialHeroAssetRequest(request)) {
+  if (isAquafacialHeroAssetRequest(request) || (isHashedBuildAssetRequest(request) && response.status === 200)) {
     headers.set('Cache-Control', LONG_LIVED_STATIC_ASSET_CACHE);
   }
 
@@ -216,6 +218,14 @@ function isDocumentAssetRequest(request: Request): boolean {
 
   const { pathname } = new URL(request.url);
   return isDocumentPath(pathname);
+}
+
+function isHashedBuildAssetRequest(request: Request): boolean {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return false;
+  }
+
+  return new URL(request.url).pathname.startsWith(HASHED_BUILD_ASSET_PREFIX);
 }
 
 function isAquafacialHeroAssetRequest(request: Request): boolean {
