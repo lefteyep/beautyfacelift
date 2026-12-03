@@ -9,7 +9,7 @@ import ts from 'typescript';
 import sharp from 'sharp';
 import { trackRoute } from '../../worker/routes/track.ts';
 import * as tracking from '../../shared/tracking.ts';
-import { BOOKING_FORWARD_KEYS, TREATWELL_AVAILABILITY_URL, TREATWELL_BOOKING_URL, TREATWELL_VENUE_ID } from '../../shared/site.ts';
+import { BOOKING_FORWARD_KEYS, TREATWELL_AVAILABILITY_URL, TREATWELL_BOOKING_LINK_PARAMS, TREATWELL_BOOKING_URL, TREATWELL_VENUE_ID } from '../../shared/site.ts';
 
 const origin = 'https://beautyfacelift-zuerich.ch';
 const graphCalls: Record<string, any>[] = [];
@@ -56,7 +56,7 @@ assert.equal(invalidJson.status, 400, 'invalid JSON returns a client error');
 await post({ ...validEvent, user_data: { em: 'person@example.test' } }, { 'content-type': 'application/json' }, 400, 'raw contact data remains rejected');
 await post({ ...validEvent, event_data: { unknown_key: 'x' } }, { 'content-type': 'application/json' }, 400, 'unknown event keys remain rejected');
 // The bridge's two Treatwell destinations are accepted for TreatwellOutboundClick; anything else is not.
-const timeSelectionUrl = `${TREATWELL_AVAILABILITY_URL}?venueId=${TREATWELL_VENUE_ID}&proposedServices=${encodeURIComponent(JSON.stringify([{ menuItemId: 'TR4124153', optionIds: ['14571693'] }]))}&service=Carbon+Microneedling`;
+const timeSelectionUrl = `${TREATWELL_AVAILABILITY_URL}?venueId=${TREATWELL_VENUE_ID}&proposedServices=${encodeURIComponent(JSON.stringify([{ menuItemId: 'TR4124153', optionIds: ['14571693'] }]))}&utm_source=widget&utm_medium=partners&utm_campaign=website_sharing`;
 const outbound = (destination_url: string) => ({
   event_name: 'TreatwellOutboundClick', event_id: `outbound-${destination_url.length}-${requestNumber}`, event_source_url: `${origin}/termin/`,
   event_data: { service: 'Carbon Microneedling', page_type: 'booking_forward', destination_url, link_domain: 'buchung.treatwell.ch', value: 10, currency: 'CHF' },
@@ -118,7 +118,7 @@ function browserCase(path: 'module' | 'bridge', options: BrowserCase) {
     URL, URLSearchParams, Date, crypto: globalThis.crypto, TextEncoder, exports, module: { exports },
     require(name: string) { assert.equal(name, '../../shared/tracking'); return tracking; },
     bookingTargetUrl: TREATWELL_BOOKING_URL, bookingForwardKeys: [...BOOKING_FORWARD_KEYS], treatwellServiceDetailsByService: { 'Aquafacial + Microneedling': 'TR4124140', 'Carbon Microneedling': 'TR4124153' },
-    treatwellAvailabilityUrl: TREATWELL_AVAILABILITY_URL, treatwellVenueId: TREATWELL_VENUE_ID,
+    treatwellAvailabilityUrl: TREATWELL_AVAILABILITY_URL, treatwellVenueId: TREATWELL_VENUE_ID, treatwellBookingLinkParams: { ...TREATWELL_BOOKING_LINK_PARAMS },
     treatwellTimeSelectionByService: { 'Carbon Microneedling': { menuItemId: 'TR4124153', optionId: '14571693' } },
     fetch(_input: unknown, init: RequestInit) { requests.push(JSON.parse(String(init.body))); return Promise.resolve(new Response('{}')); },
   });
@@ -137,12 +137,19 @@ function browserCase(path: 'module' | 'bridge', options: BrowserCase) {
   assert.equal(carbon.origin + carbon.pathname, 'https://buchung.treatwell.ch/availability', 'bridge: Carbon opens the time selection');
   assert.equal(carbon.searchParams.get('venueId'), '301542');
   assert.deepEqual(JSON.parse(carbon.searchParams.get('proposedServices')!), [{ menuItemId: 'TR4124153', optionIds: ['14571693'] }]);
-  assert.equal(carbon.searchParams.get('service'), 'Carbon Microneedling', 'bridge: campaign parameters still forwarded');
+  assert.equal(carbon.searchParams.get('utm_source'), 'widget', 'bridge: Treatwell booking-link tags are sent');
+  assert.equal(carbon.searchParams.get('utm_medium'), 'partners');
+  assert.equal(carbon.searchParams.get('utm_campaign'), 'website_sharing');
+  assert.equal(carbon.searchParams.get('service'), null, 'bridge: our own parameters are not passed on to Treatwell');
+  const adClick = new URL(browserCase('bridge', { service: 'Carbon Microneedling', click: 'IwAR-test-click' }).redirects.at(-1)!);
+  assert.equal(adClick.searchParams.get('fbclid'), null, 'bridge: the ad click id is not passed on to Treatwell');
+  assert.equal(adClick.searchParams.get('utm_source'), 'widget');
   assert.equal(carbon.hash, '');
   const venue = new URL(TREATWELL_BOOKING_URL);
   const combo = new URL(browserCase('bridge', { service: 'Aquafacial + Microneedling' }).redirects.at(-1)!);
   assert.equal(combo.origin + combo.pathname, venue.origin + venue.pathname, 'bridge: combo keeps the venue page');
   assert.equal(combo.hash, '#serviceDetails=TR4124140');
+  assert.equal(combo.searchParams.get('utm_source'), 'widget', 'bridge: venue page gets the booking-link tags');
   for (const service of [undefined, 'Waxing', '__proto__', 'constructor', 'toString']) {
     const other = new URL(browserCase('bridge', { service }).redirects.at(-1)!);
     assert.equal(other.origin + other.pathname, venue.origin + venue.pathname, `bridge: ${service} keeps the venue page`);

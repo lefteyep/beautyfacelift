@@ -50,7 +50,7 @@ expectIncludes(
 expectIncludes(
   'src/pages/termin/index.astro',
   'bookingForwardKeys',
-  '/termin/ must forward campaign, click, service, offer, and price parameters.',
+  '/termin/ must read campaign, click, service, offer, and price parameters for its own events.',
 );
 expectIncludes(
   'src/pages/termin/index.astro',
