@@ -319,20 +319,22 @@ assert(lp.includes('data-reviews-toggle aria-controls="treatwell-reviews" aria-e
 assert(lp.includes(".lp-reviews.is-collapsed .lp-review--more {") && lp.includes("section.classList.add('is-collapsed');"), 'Only the script collapses the extra reviews');
 assert(lp.indexOf('id="lp-trust-title"') < lp.indexOf('id="lp-reviews-title"') && lp.indexOf('id="lp-reviews-title"') < lp.indexOf('id={LEAD_FORM_TARGET_ID}'), 'Reviews sit between the trust section and the form');
 
-// Booking bridge: offer note and the Treatwell service detail (TR4124153, user 2026-10-31).
+// Booking bridge: offer note and the Carbon Treatwell target.
 assert(termin.includes('TREATWELL_BOOKING_URL'), 'Booking bridge must use the Treatwell booking URL constant');
 assert(termin.includes('booking-forward-offer'), 'Booking bridge must expose promo context to users');
 assert(termin.includes("offer === 'carbon-microneedling-aktion' && price === '175'"), 'Booking bridge must recognize the Carbon offer parameter');
 assert(termin.includes('Aktion: Carbon-Peeling + Microneedling für CHF 175 statt CHF 250.'), 'Booking bridge must show the Carbon offer note');
-assert(termin.includes("'Carbon Microneedling': 'TR4124153'"), 'Booking bridge must open the Carbon Treatwell service detail');
 assert(termin.includes("'Aquafacial + Microneedling': 'TR4124140'"), 'Booking bridge must keep the Aquafacial service detail');
-// Since 2026-11-15 (user) the Carbon offer skips the service panel and opens Treatwell's time selection.
-assert(termin.includes("'Carbon Microneedling': { menuItemId: 'TR4124153', optionId: '14571693' }"), 'Booking bridge must send the Carbon offer to the Treatwell time selection');
-assert(site.includes("export const TREATWELL_AVAILABILITY_URL = 'https://buchung.treatwell.ch/availability';") && site.includes("export const TREATWELL_VENUE_ID = '301542';"), 'Shared site data must hold the Treatwell time selection address and venue');
-assert(termin.includes('treatwellAvailabilityUrl: TREATWELL_AVAILABILITY_URL, treatwellVenueId: TREATWELL_VENUE_ID, treatwellTimeSelectionByService'), 'Booking bridge must pass the time selection data to its script');
-assert((await readFile(new URL('../worker/routes/track.ts', import.meta.url), 'utf8')).includes("parsed.searchParams.get('venueId') === TREATWELL_VENUE_ID"), 'Worker must accept the time selection of this venue as a Treatwell destination');
-assert(termin.includes("if (serviceDetailsId && !timeSelection) {"), 'Booking bridge must keep the service panel as the route for every other service');
-assert(!termin.includes("'Aquafacial + Microneedling': { menuItemId"), 'Only the Carbon offer goes straight to the time selection');
+// Since 2026-12-04 (user) the Carbon offer goes to Treatwell's own short link, exactly as given (no parameters).
+// Before, from 2026-11-15, it opened the time selection with TR4124153 (option 14571693) in the basket.
+assert(site.includes("export const TREATWELL_CARBON_SHORT_LINK = 'https://trea.tw/uzih7BWzczLbDECBv';"), 'Shared site data must hold the Carbon Treatwell short link');
+assert(termin.includes("'Carbon Microneedling': TREATWELL_CARBON_SHORT_LINK,"), 'Booking bridge must send the Carbon offer to the Treatwell short link');
+assert(termin.includes('treatwellServiceDetailsByService, treatwellDirectLinkByService, treatwellBookingLinkParams'), 'Booking bridge must pass the direct links to its script');
+assert(termin.includes('var href = directLink || target.toString();') && termin.includes('if (!directLink) {'), 'Booking bridge must use the short link unchanged and append nothing to it');
+assert(!termin.includes('TR4124153') && !termin.includes('14571693') && !termin.includes('treatwellTimeSelectionByService'), 'The Carbon time selection deep link is no longer used');
+assert((await readFile(new URL('../worker/routes/track.ts', import.meta.url), 'utf8')).includes('parsed.toString() === TREATWELL_CARBON_SHORT_LINK'), 'Worker must accept the Carbon short link as a Treatwell destination');
+assert(termin.includes("if (serviceDetailsId) {"), 'Booking bridge must keep the service panel as the route for the other services');
+assert(!termin.includes("'Aquafacial + Microneedling': TREATWELL_"), 'Only the Carbon offer uses a direct link');
 assert(site.includes("TREATWELL_BOOKING_URL = 'https://buchung.treatwell.ch/ort/beauty-face-lift/'"), 'Shared booking target must be Treatwell');
 assert(site.includes("'offer', 'price'"), 'Shared booking bridge must forward offer and price parameters');
 
