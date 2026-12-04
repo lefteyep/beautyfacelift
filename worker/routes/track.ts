@@ -1,5 +1,5 @@
 import type { Env } from '../env';
-import { CANONICAL_HOST, TEMP_WORKERS_DEV_HOST, TREATWELL_AVAILABILITY_URL, TREATWELL_BOOKING_URL, TREATWELL_VENUE_ID, WWW_HOST } from '../../shared/site';
+import { CANONICAL_HOST, TEMP_WORKERS_DEV_HOST, TREATWELL_AVAILABILITY_URL, TREATWELL_BOOKING_URL, TREATWELL_CARBON_SHORT_LINK, TREATWELL_VENUE_ID, WWW_HOST } from '../../shared/site';
 import { CAPI_EVENT_DATA_KEYS } from '../../shared/tracking';
 
 const TRACK_RATE_LIMIT_WINDOW_MS = 60 * 1000;
@@ -134,7 +134,9 @@ function validateDestinationUrl(value: unknown, eventSourceUrl: string, eventNam
       const isTimeSelection = parsed.hostname === treatwellAvailability.hostname
         && parsed.pathname === treatwellAvailability.pathname
         && parsed.searchParams.get('venueId') === TREATWELL_VENUE_ID;
-      if (!isVenuePage && !isTimeSelection) {
+      // The Carbon offer goes to Treatwell's short link (since 2026-12-04), accepted only exactly as given.
+      const isCarbonShortLink = parsed.toString() === TREATWELL_CARBON_SHORT_LINK;
+      if (!isVenuePage && !isTimeSelection && !isCarbonShortLink) {
         return null;
       }
     }

@@ -27,6 +27,11 @@ export const TREATWELL_BOOKING_LINK_PARAMS = {
   utm_medium: 'partners',
   utm_campaign: 'website_sharing',
 } as const;
+// Treatwell's short link for the Carbon-Peeling + Microneedling offer. Treatwell gave it to the studio and
+// recommends it; the user decided on 2026-12-04 that the offer uses exactly this link. The /termin/ bridge
+// sends Carbon visitors to it unchanged, without further parameters. It resolves (two 301s) to the venue page
+// with the booking-link tags above, so visitors land on the venue menu, not on the Carbon time selection.
+export const TREATWELL_CARBON_SHORT_LINK = 'https://trea.tw/uzih7BWzczLbDECBv';
 export const AESTHETIKA_BOOKING_URL = TREATWELL_BOOKING_URL;
 export const TREATWELL_URL = 'https://www.treatwell.ch/ort/beauty-face-lift/';
 
