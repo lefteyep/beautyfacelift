@@ -153,7 +153,7 @@ All main pages use the "Atelier Glow" system (October 2026). There are no overli
 | Massage Zürich Bahnhofstrasse | /behandlungen/massage-zuerich-bahnhofstrasse/ | Service hub with a typographic hero, price rows and spec list |
 | About | /ueber-mich/ | Portrait hero, story with stats, four principles, three reviews, studio CTA, Person schema |
 | Kontakt | /kontakt/ | Contact tiles; enquiry form with an unchanged field/Turnstile/tracking contract; location and hours; 6 FAQs |
-| Booking | /termin/ | Noindex Treatwell forwarding bridge; sends Treatwell `utm_source=widget`, `utm_medium=partners`, `utm_campaign=website_sharing`; ad UTMs and click ids stay in our own events (since 2026-12-03, PR #87). The Carbon offer (`service=Carbon Microneedling`) goes to Treatwell's short link `https://trea.tw/uzih7BWzczLbDECBv` exactly as given (`TREATWELL_CARBON_SHORT_LINK`, user's decision 2026-12-04); it lands on the venue menu, no longer on the Carbon time selection |
+| Booking | /termin/ | Noindex Treatwell forwarding bridge; sends Treatwell `utm_source=widget`, `utm_medium=partners`, `utm_campaign=website_sharing`; ad UTMs and click ids stay in our own events (since 2026-12-03, PR #87). The Carbon offer (`service=Carbon Microneedling`) opens its service panel on the venue page (`#serviceDetails=TR4124153`, user's decision 2026-12-05; on 2026-12-04 it went to Treatwell's short link `https://trea.tw/uzih7BWzczLbDECBv` and landed on the venue menu) |
 | Booking confirmation | /buchung-bestaetigt/ | Legacy first-party booking confirmation; not the active Treatwell conversion source |
 | FAQ hub | /haeufige-fragen/ | 20 FAQs in 4 groups with a sticky topic index |
 | Impressum | /impressum/ | Layout refresh only; legal text unchanged |

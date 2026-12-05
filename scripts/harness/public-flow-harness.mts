@@ -122,9 +122,9 @@ function browserCase(path: 'module' | 'bridge', options: BrowserCase) {
   const context = vm.createContext({ window, document, sessionStorage: storage, localStorage: storage,
     URL, URLSearchParams, Date, crypto: globalThis.crypto, TextEncoder, exports, module: { exports },
     require(name: string) { assert.equal(name, '../../shared/tracking'); return tracking; },
-    bookingTargetUrl: TREATWELL_BOOKING_URL, bookingForwardKeys: [...BOOKING_FORWARD_KEYS], treatwellServiceDetailsByService: { 'Aquafacial + Microneedling': 'TR4124140' },
+    bookingTargetUrl: TREATWELL_BOOKING_URL, bookingForwardKeys: [...BOOKING_FORWARD_KEYS], treatwellServiceDetailsByService: { 'Aquafacial + Microneedling': 'TR4124140', 'Carbon Microneedling': 'TR4124153' },
     treatwellBookingLinkParams: { ...TREATWELL_BOOKING_LINK_PARAMS },
-    treatwellDirectLinkByService: { 'Carbon Microneedling': TREATWELL_CARBON_SHORT_LINK },
+    treatwellDirectLinkByService: {},
     fetch(_input: unknown, init: RequestInit) { requests.push(JSON.parse(String(init.body))); return Promise.resolve(new Response('{}')); },
   });
   if (path === 'module') {
@@ -136,13 +136,13 @@ function browserCase(path: 'module' | 'bridge', options: BrowserCase) {
   }
   return { fbc: cookies.get('_fbc'), fbcWrites: writes.filter((value) => value.startsWith('_fbc=')), writes, requests, redirects };
 }
-// The bridge sends the Carbon offer to Treatwell's short link, exactly as given, and every other service to the venue page.
+// The bridge sends every service to the venue page with Treatwell's booking-link tags; Carbon and the combo open their service panel.
 {
-  const carbon = browserCase('bridge', { service: 'Carbon Microneedling' }).redirects.at(-1)!;
-  assert.equal(carbon, 'https://trea.tw/uzih7BWzczLbDECBv', 'bridge: Carbon goes to the Treatwell short link unchanged');
-  const adClick = browserCase('bridge', { service: 'Carbon Microneedling', click: 'IwAR-test-click' }).redirects.at(-1)!;
-  assert.equal(adClick, TREATWELL_CARBON_SHORT_LINK, 'bridge: the ad click id and our parameters are not appended to the short link');
   const venue = new URL(TREATWELL_BOOKING_URL);
+  const carbon = browserCase('bridge', { service: 'Carbon Microneedling' }).redirects.at(-1)!;
+  assert.equal(carbon, 'https://buchung.treatwell.ch/ort/beauty-face-lift/?utm_source=widget&utm_medium=partners&utm_campaign=website_sharing#serviceDetails=TR4124153', 'bridge: Carbon opens its service panel on the venue page');
+  const adClick = browserCase('bridge', { service: 'Carbon Microneedling', click: 'IwAR-test-click' }).redirects.at(-1)!;
+  assert.equal(adClick, carbon, 'bridge: the ad click id and our parameters are not passed on to Treatwell');
   const combo = new URL(browserCase('bridge', { service: 'Aquafacial + Microneedling' }).redirects.at(-1)!);
   assert.equal(combo.origin + combo.pathname, venue.origin + venue.pathname, 'bridge: combo keeps the venue page');
   assert.equal(combo.hash, '#serviceDetails=TR4124140');
