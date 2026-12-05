@@ -1,19 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { beautySalon } from '../../lib/schema';
-import { TREATWELL_BOOKING_LINK_PARAMS, TREATWELL_BOOKING_URL, TREATWELL_CARBON_SHORT_LINK,
-    BOOKING_FORWARD_KEYS, } from '../../../shared/site';
+import { TREATWELL_BOOKING_LINK_PARAMS, TREATWELL_BOOKING_URL, BOOKING_FORWARD_KEYS } from '../../../shared/site';
 
 const bookingForwardKeys = [...BOOKING_FORWARD_KEYS];
+// Services that open their own panel on Treatwell's venue page (#serviceDetails=…). The page and its tags are
+// the ones Treatwell's booking link resolves to; the part after # stays in the browser.
+// Carbon: since 2026-12-05 (user). 2026-12-04 it went to Treatwell's short link (venue menu, no panel), and
+// from 2026-11-15 until then to Treatwell's time selection with the service in the basket.
 const treatwellServiceDetailsByService = {
     'Aquafacial + Microneedling': 'TR4124140',
+    'Carbon Microneedling': 'TR4124153',
 };
 // Services that go to a fixed Treatwell link, used exactly as given: no parameters, no service panel.
-// Carbon uses Treatwell's own short link (user's decision, 2026-12-04; from 2026-11-15 until then it opened
-// Treatwell's time selection with the Carbon service in the basket).
-const treatwellDirectLinkByService = {
-    'Carbon Microneedling': TREATWELL_CARBON_SHORT_LINK,
-};
+// None at the moment.
+const treatwellDirectLinkByService: Record<string, string> = {};
 
 const structuredData = {
     "@context": "https://schema.org",
