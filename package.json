@@ -72,6 +72,7 @@
     "yaml-language-server": {
       "yaml": "2.8.4"
     },
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "css-what": "8.1.0"
   }
 }
