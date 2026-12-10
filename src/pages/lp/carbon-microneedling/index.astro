@@ -61,11 +61,6 @@ const LEAD_CTA_LABEL = 'Beratung anfragen';
 const OFFER_TAG = 'Aktion · nur für kurze Zeit';
 const SUBMIT_LABEL = 'Unverbindlich Termin anfragen';
 const SECONDARY_CTA_LABEL = 'Per WhatsApp anfragen';
-// Treatwell's checkout takes payment up front (card or PayPal, no pay-at-the-studio option) and states the
-// salon policy: full refund when cancelled up to 24 hours ahead. Checked as a guest on 2026-12-10; the page
-// said nothing about it, so the note sits under the hero and closing-band buttons (campaign review 2026-12-10).
-// Change it only together with Treatwell's checkout.
-const PAYMENT_NOTE = 'Bezahlt wird bei der Online-Buchung über Treatwell, mit Karte oder PayPal. Stornierung bis 24 Stunden vorher mit voller Rückerstattung.';
 const BOOKING_SERVICE = 'Carbon Microneedling';
 // Must be one of CONTACT_TOPICS (shared/site.ts), or the Worker rejects the form (checked by qa:contact).
 const CONTACT_TOPIC = 'Ich möchte einen Termin buchen';
@@ -189,7 +184,7 @@ const faqs = [
   },
   {
     q: 'Kann ich direkt online buchen?',
-    a: 'Ja, das ist der einfachste Weg: Über «Jetzt Termin buchen» wählen Sie Ihren Termin direkt online auf Treatwell. Bezahlt wird dort bei der Buchung, mit Karte oder PayPal. Haben Sie vorher Fragen, schreiben Sie per WhatsApp oder senden Sie unverbindlich eine Anfrage über das Formular – Teresa Stimac meldet sich persönlich.',
+    a: 'Ja, das ist der einfachste Weg: Über «Jetzt Termin buchen» wählen Sie Ihren Termin direkt online auf Treatwell. Haben Sie vorher Fragen, senden Sie unverbindlich eine Anfrage über das Formular – Teresa Stimac meldet sich persönlich.',
   },
   {
     q: 'Kostet die Anfrage über das Formular etwas?',
@@ -288,7 +283,6 @@ const structuredData = {
             <WhatsAppButton variant="link" message={whatsappMessage} source="carbon_hero" label={SECONDARY_CTA_LABEL} />
             <p class="lp-cta-alt">{LEAD_CTA_PROMPT} <a href={`#${LEAD_FORM_ID}`} data-treatment={BOOKING_SERVICE} data-button-location="lp_hero_lead" data-lead-cta>{LEAD_CTA_LABEL}</a></p>
           </div>
-          <p class="lp-pay-note">{PAYMENT_NOTE}</p>
           {TREATWELL_SHOWS_PROMO && <p class="lp-hero-note">{TREATWELL_PROMO_HINT}</p>}
 
           <p class="lp-hero-proof"><span class="lp-stars" aria-hidden="true">★★★★★</span><a href="#treatwell-reviews" data-button-location="lp_hero_reviews"><strong>4,8</strong> aus 260+ Bewertungen auf Treatwell</a></p>
@@ -693,7 +687,6 @@ const structuredData = {
             <a href={bookingHref} class="btn" data-treatment={BOOKING_SERVICE} data-button-location="lp_final_booking">{BOOKING_CTA_LABEL}</a>
             <WhatsAppButton variant="link" message={whatsappMessage} source="carbon_final" label={SECONDARY_CTA_LABEL} />
           </div>
-          <p class="lp-pay-note">{PAYMENT_NOTE}</p>
           <p class="lp-cta-alt">{LEAD_CTA_PROMPT} <a href={`#${LEAD_FORM_ID}`} data-treatment={BOOKING_SERVICE} data-button-location="lp_final_lead" data-lead-cta>{LEAD_CTA_LABEL}</a></p>
           <p class="lp-final-address">Beauty Face Lift · {ADDRESS.street} · {ADDRESS.postalCode}&nbsp;{ADDRESS.city}</p>
         </div>
@@ -1416,20 +1409,6 @@ const structuredData = {
     align-items: center;
     gap: 16px 32px;
     margin-top: clamp(24px, 2.4vw, 32px);
-  }
-
-  /* Payment note under the booking buttons (Treatwell takes payment online). */
-  .lp-pay-note {
-    max-width: 52ch;
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: var(--fs-small);
-    line-height: 1.5;
-  }
-
-  .lp-final-dark .lp-pay-note {
-    margin: 0;
-    color: var(--on-dark);
   }
 
   .lp-hero-note {
@@ -2562,7 +2541,6 @@ const structuredData = {
     .lp-subtitle { order: 3; }
     .lp-hero-offer { order: 4; }
     .lp-hero-ctas { order: 5; }
-    .lp-hero .lp-pay-note { order: 5; }
     .lp-hero-proof { order: 6; margin-top: 14px; }
     .lp-hero-media { order: 7; }
 
@@ -2680,13 +2658,8 @@ const structuredData = {
       width: 100%;
     }
 
-    .lp-hero-ctas .lp-cta-alt,
-    .lp-hero .lp-pay-note {
+    .lp-hero-ctas .lp-cta-alt {
       text-align: center;
-    }
-
-    .lp-hero .lp-pay-note {
-      margin-inline: auto;
     }
 
     .lp-included-list,
