@@ -109,7 +109,9 @@ assert((lp.match(/href=\{bookingHref\}/g) || []).length === 6, 'Hero, included, 
 assert((lp.match(/data-lead-cta>/g) || []).length === 4, 'Hero, included, trust and closing band must each carry one form link');
 assert(lp.includes('data-button-location="form_success_booking">{BOOKING_CTA_LABEL}</a>'), 'Treatwell booking must be offered after a successful request');
 assert(lp.includes('Kann ich direkt online buchen?') && lp.includes('Ja, das ist der einfachste Weg: Über «Jetzt Termin buchen» wählen Sie Ihren Termin direkt online auf Treatwell.'), 'Carbon LP FAQ must recommend booking online on Treatwell with the current button label');
-for (const source of ['carbon_final', 'carbon_floating_whatsapp']) {
+// Campaign review 2026-12-10: WhatsApp also sits next to the hero booking button.
+assert(lp.includes('<WhatsAppButton variant="link" message={whatsappMessage} source="carbon_hero" label={SECONDARY_CTA_LABEL} />'), 'Carbon LP hero must offer WhatsApp next to the booking button');
+for (const source of ['carbon_hero', 'carbon_final', 'carbon_floating_whatsapp']) {
   assert(lp.includes(`source="${source}"`), `Carbon LP WhatsApp CTA must carry source ${source}`);
 }
 assert(!/class="lp-hero-bullets|heroBullets/.test(lp), 'Carbon LP hero is H1, lead, price line and CTAs only (no bullet list)');
